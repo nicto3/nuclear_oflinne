@@ -2,7 +2,10 @@ import { useQuery } from '@tanstack/react-query';
 
 import type { Track } from '@nuclearplayer/model';
 
-import { autoFindLyrics } from '../services/lyrics/lyricsService';
+import {
+  autoFindLyrics,
+  forgetLyricsMiss,
+} from '../services/lyrics/lyricsService';
 import { useLyricsStore } from '../stores/lyricsStore';
 import { getTrackKey } from '../stores/offlineStore';
 
@@ -21,12 +24,19 @@ export const useTrackLyrics = (track: Track | undefined) => {
     retry: false,
   });
 
+  const refetch = () => {
+    if (track) {
+      forgetLyricsMiss(track);
+    }
+    return query.refetch();
+  };
+
   return {
     key,
     saved,
     isLoading: Boolean(track) && !saved && query.isFetching,
     suggestions: query.data?.suggestions ?? [],
     error: saved ? null : query.error,
-    refetch: query.refetch,
+    refetch,
   };
 };

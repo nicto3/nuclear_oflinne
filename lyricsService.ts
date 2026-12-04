@@ -37,6 +37,10 @@ const SOURCE_TIMEOUT_MS: Record<LyricsCandidate['source'], number> = {
   genius: 10000,
 };
 const PREFETCH_GAP_MS = 400;
+// Negative cache: if nothing was found, do not hit the network again for a while.
+const MISS_TTL_MS = 6 * 60 * 60 * 1000;
+// If some source failed (timeout / offline), retry sooner.
+const MISS_TTL_WITH_ERRORS_MS = 3 * 60 * 1000;
 const PREFETCH_AHEAD = 2;
 const GENIUS_LINK =
   /^https?:\/\/(?:www\.)?genius\.com\/([^?#\s/]+-lyrics)\/?(?:[?#].*)?$/i;
@@ -219,9 +223,12 @@ const firstWithCandidate = (
     });
   });
 
-const strictFind = async (
-  track: Track,
-): Promise<LyricsCandidate | undefined> => {
+type StrictResult = {
+  candidate?: LyricsCandidate;
+  hadErrors: boolean;
+};
+
+const strictFind = async (track: Track): Promise<StrictResult> => {
   const queries = buildQueries(track).slice(0, MAX_STRICT_QUERIES);
   const hints = collectArtistHints(track, queries);
   const durationSec = durationOf(track);
@@ -239,12 +246,12 @@ const strictFind = async (
 
   const primary = await runs[0];
   if (primary.candidate) {
-    return primary.candidate;
+    return { candidate: primary.candidate, hadErrors: false };
   }
 
   const { found, all } = await firstWithCandidate(runs.slice(1));
   if (found?.candidate) {
-    return found.candidate;
+    return { candidate: found.candidate, hadErrors: false };
   }
 
   const outcomes = [primary, ...all];
@@ -258,7 +265,7 @@ const strictFind = async (
   if (outcomes.every((outcome) => outcome.error)) {
     throw outcomes[0].error;
   }
-  return undefined;
+  return { hadErrors: outcomes.some((outcome) => Boolean(outcome.error)) };
 };
 
 const dedupe = (candidates: LyricsCandidate[]): LyricsCandidate[] => {
@@ -273,7 +280,12 @@ const dedupe = (candidates: LyricsCandidate[]): LyricsCandidate[] => {
   });
 };
 
-const findSuggestions = async (track: Track): Promise<LyricsCandidate[]> => {
+type SuggestionsResult = {
+  suggestions: LyricsCandidate[];
+  hadErrors: boolean;
+};
+
+const findSuggestions = async (track: Track): Promise<SuggestionsResult> => {
   const queries = buildQueries(track);
   const hints = collectArtistHints(track, queries);
   const titles = Array.from(new Set(queries.map((query) => query.title))).slice(
@@ -281,7 +293,7 @@ const findSuggestions = async (track: Track): Promise<LyricsCandidate[]> => {
     2,
   );
   if (titles.length === 0) {
-    return [];
+    return { suggestions: [], hadErrors: false };
   }
 
   const settled = await Promise.allSettled(
@@ -295,6 +307,7 @@ const findSuggestions = async (track: Track): Promise<LyricsCandidate[]> => {
       ),
     ),
   );
+  const hadErrors = settled.some((result) => result.status === 'rejected');
   const candidates = settled.flatMap((result) =>
     result.status === 'fulfilled' ? result.value : [],
   );
@@ -306,10 +319,13 @@ const findSuggestions = async (track: Track): Promise<LyricsCandidate[]> => {
         titles.some((title) => titleMatches(candidate.title, title)),
       ),
   );
-  return rankCandidates(relevant, hints, durationOf(track)).slice(
-    0,
-    MAX_SUGGESTIONS,
-  );
+  return {
+    suggestions: rankCandidates(relevant, hints, durationOf(track)).slice(
+      0,
+      MAX_SUGGESTIONS,
+    ),
+    hadErrors,
+  };
 };
 
 const candidateFromLink = async (
@@ -373,6 +389,29 @@ export const searchLyrics = async (query: string): Promise<SearchOutcome> => {
   return { candidates: dedupe(candidates), errors };
 };
 
+type MissEntry = {
+  expiresAt: number;
+  suggestions: LyricsCandidate[];
+};
+
+const misses = new Map<string, MissEntry>();
+
+const getFreshMiss = (key: string): MissEntry | undefined => {
+  const entry = misses.get(key);
+  if (!entry) {
+    return undefined;
+  }
+  if (entry.expiresAt <= Date.now()) {
+    misses.delete(key);
+    return undefined;
+  }
+  return entry;
+};
+
+export const forgetLyricsMiss = (track: Track): void => {
+  misses.delete(getTrackKey(track));
+};
+
 export const applyCandidate = async (
   track: Track,
   candidate: LyricsCandidate,
@@ -388,19 +427,32 @@ export const applyCandidate = async (
   if (!saved) {
     throw new Error('This result has no lyrics');
   }
+  misses.delete(getTrackKey(track));
   await useLyricsStore.getState().save(getTrackKey(track), saved);
 };
 
 export const resetLyrics = async (track: Track): Promise<void> => {
+  misses.delete(getTrackKey(track));
   await useLyricsStore.getState().remove(getTrackKey(track));
 };
 
 const inFlight = new Map<string, Promise<AutoResult>>();
 
-export const autoFindLyrics = (track: Track): Promise<AutoResult> => {
+export const autoFindLyrics = (
+  track: Track,
+  options: { force?: boolean } = {},
+): Promise<AutoResult> => {
   const key = getTrackKey(track);
   if (useLyricsStore.getState().saved[key]) {
     return Promise.resolve({ found: true, suggestions: [] });
+  }
+  if (options.force) {
+    misses.delete(key);
+  } else {
+    const miss = getFreshMiss(key);
+    if (miss) {
+      return Promise.resolve({ found: false, suggestions: miss.suggestions });
+    }
   }
   const pending = inFlight.get(key);
   if (pending) {
@@ -409,14 +461,19 @@ export const autoFindLyrics = (track: Track): Promise<AutoResult> => {
 
   const promise = (async (): Promise<AutoResult> => {
     const strict = await strictFind(track);
-    if (strict) {
-      const saved = buildSavedLyrics(strict, track, false);
+    if (strict.candidate) {
+      const saved = buildSavedLyrics(strict.candidate, track, false);
       if (saved) {
         await useLyricsStore.getState().save(key, saved);
         return { found: true, suggestions: [] };
       }
     }
-    return { found: false, suggestions: await findSuggestions(track) };
+    const { suggestions, hadErrors: suggestionsFailed } =
+      await findSuggestions(track);
+    const hadErrors = strict.hadErrors || suggestionsFailed;
+    const ttl = hadErrors ? MISS_TTL_WITH_ERRORS_MS : MISS_TTL_MS;
+    misses.set(key, { expiresAt: Date.now() + ttl, suggestions });
+    return { found: false, suggestions };
   })().finally(() => {
     inFlight.delete(key);
   });

@@ -64,3 +64,6 @@ fullscreenBackgroundStore.ts packages/player/src/stores/fullscreenBackgroundStor
 FullscreenBackgroundSettings.tsx packages/player/src/components/FullscreenBackgroundSettings.tsx
 useBackgroundSettings.ts packages/player/src/hooks/useBackgroundSettings.ts
 miniBackground.ts packages/player/src/services/miniPlayer/miniBackground.ts
+useAudioLoader.ts packages/hifi/src/hooks/useAudioLoader.ts
+useHlsSource.ts packages/hifi/src/hooks/useHlsSource.ts
+useAudioLoader.test.tsx packages/hifi/src/test/useAudioLoader.test.tsx
