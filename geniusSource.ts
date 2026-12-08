@@ -12,24 +12,6 @@ const HEADERS = {
 };
 const SEARCH_LIMIT = 6;
 
-// Genius answers some queries with 4xx (422 seen on "artist song w/ guest").
-// Strip the characters that usually cause it.
-export const cleanGeniusQuery = (query: string): string =>
-  query
-    .replace(/\bw\//gi, ' ')
-    .replace(/\b(?:feat|ft)\.?(?=\s)/gi, ' ')
-    .replace(/[()[\]{}"“”`´\\/|<>*^~]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-const lettersOnly = (query: string): string =>
-  query
-    .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-const RETRYABLE_QUERY_ERRORS = new Set([400, 404, 422]);
-
 type GeniusHit = {
   type?: string;
   result?: {
@@ -79,27 +61,14 @@ export const geniusSource: LyricsSource = {
   name: 'Genius',
 
   search: async ({ query }) => {
-    const fetchSearch = (text: string) => {
-      const params = new URLSearchParams({
-        per_page: String(SEARCH_LIMIT),
-        q: text,
-      });
-      return httpHost.fetch(
-        `${GENIUS_URL}/api/search/multi?${params.toString()}`,
-        { headers: HEADERS },
-      );
-    };
-
-    const attempts = [
-      ...new Set([cleanGeniusQuery(query), lettersOnly(query)]),
-    ].filter(Boolean);
-    let response = await fetchSearch(attempts[0] ?? query);
-    for (const text of attempts.slice(1)) {
-      if (!RETRYABLE_QUERY_ERRORS.has(response.status)) {
-        break;
-      }
-      response = await fetchSearch(text);
-    }
+    const params = new URLSearchParams({
+      per_page: String(SEARCH_LIMIT),
+      q: query,
+    });
+    const response = await httpHost.fetch(
+      `${GENIUS_URL}/api/search/multi?${params.toString()}`,
+      { headers: HEADERS },
+    );
     if (response.status >= 400) {
       throw new Error(`Genius responded with ${response.status}`);
     }

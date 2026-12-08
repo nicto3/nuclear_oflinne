@@ -469,10 +469,7 @@
       "recording": "Press a key combination...",
       "resetAll": "Reset all to defaults",
       "reset": "Reset",
-      "conflict": "This shortcut is already used by \"{{command}}\"",
-      "global": "Globalny",
-      "globalHint": "Działa także, gdy Nuclear nie jest na pierwszym planie",
-      "globalFailed": "Nie udało się zarejestrować: klawisz jest zajęty przez inną aplikację lub globalne skróty nie są tu obsługiwane"
+      "conflict": "This shortcut is already used by \"{{command}}\""
     },
     "appearance": {
       "title": "Appearance",
@@ -530,10 +527,6 @@
       "streamVerificationService": {
         "title": "Online verification",
         "description": "Nuclear sends your verifications to the verification service and gets the streams that other users verified. This setting has no effect when stream verification is off."
-      },
-      "shortcutOverlay": {
-        "title": "Nakładka skrótów",
-        "description": "Pokazuje małą półprzezroczystą nakładkę (głośność i oś czasu), gdy globalny skrót zmienia odtwarzanie"
       }
     },
     "history": {

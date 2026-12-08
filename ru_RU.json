@@ -469,10 +469,7 @@
       "recording": "Нажмите комбинацию клавиш...",
       "resetAll": "Восстановить все по умолчанию",
       "reset": "Сбросить",
-      "conflict": "Это сочетание уже используется \"{{command}}\"",
-      "global": "Глобально",
-      "globalHint": "Работает, даже когда Nuclear не в фокусе",
-      "globalFailed": "Не удалось зарегистрировать: клавиша занята другим приложением или глобальные хоткеи здесь не поддерживаются"
+      "conflict": "Это сочетание уже используется \"{{command}}\""
     },
     "appearance": {
       "title": "Оформление",
@@ -530,10 +527,6 @@
       "streamVerificationService": {
         "title": "Online verification",
         "description": "Nuclear sends your verifications to the verification service and gets the streams that other users verified. This setting has no effect when stream verification is off."
-      },
-      "shortcutOverlay": {
-        "title": "Оверлей при хоткеях",
-        "description": "Показывать маленькое полупрозрачное окно (громкость и таймлайн), когда глобальная горячая клавиша меняет воспроизведение"
       }
     },
     "history": {

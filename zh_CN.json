@@ -469,10 +469,7 @@
       "recording": "Press a key combination...",
       "resetAll": "Reset all to defaults",
       "reset": "Reset",
-      "conflict": "This shortcut is already used by \"{{command}}\"",
-      "global": "全局",
-      "globalHint": "Nuclear 不在前台时也能使用",
-      "globalFailed": "无法注册：该按键已被其他应用占用，或此处不支持全局快捷键"
+      "conflict": "This shortcut is already used by \"{{command}}\""
     },
     "appearance": {
       "title": "Appearance",
@@ -530,10 +527,6 @@
       "streamVerificationService": {
         "title": "Online verification",
         "description": "Nuclear sends your verifications to the verification service and gets the streams that other users verified. This setting has no effect when stream verification is off."
-      },
-      "shortcutOverlay": {
-        "title": "快捷键浮层",
-        "description": "全局快捷键改变播放时，显示一个半透明小浮层（音量和进度条）"
       }
     },
     "history": {

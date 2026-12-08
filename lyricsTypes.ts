@@ -77,23 +77,6 @@ export const normalize = (value: string): string =>
 export const durationOf = (track: Track): number | undefined =>
   track.durationMs ? Math.round(track.durationMs / 1000) : undefined;
 
-const LRC_META_LINE = /^\[[a-z]{2,}:[^\]]*\]$/i;
-const LEADING_TIME_TAGS = /^(\[\d{1,3}:\d{2}(?:[.:]\d{1,3})?\])+\s*/;
-
-// Turns LRC-like text into plain lines: drops time tags and [ar:..] style
-// metadata. Used when a source calls its text "synced" but has no timestamps.
-export const lrcToPlain = (text: string): string | undefined => {
-  const plain = text
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter((line) => !LRC_META_LINE.test(line))
-    .map((line) => line.replace(LEADING_TIME_TAGS, '').trimEnd())
-    .join('\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-  return plain || undefined;
-};
-
 export const isLoadable = (candidate: LyricsCandidate): boolean =>
   Boolean(
     candidate.synced ||

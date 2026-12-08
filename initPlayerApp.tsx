@@ -21,8 +21,6 @@ import {
 import { loadMarketplaceThemes } from './services/marketplaceThemeDirService';
 import { initMcpHandler } from './services/mcp';
 import { initMiniPlayerBridge } from './services/miniPlayer/miniPlayerBridge';
-import { initOsdBridge } from './services/osd/osdBridge';
-import { initGlobalShortcuts } from './services/shortcuts/globalShortcutsBridge';
 import { initMpdHandler } from './services/mpd';
 import { initPlaybackEventBridge } from './services/playbackEventBridge';
 import { hydratePluginsFromRegistry } from './services/plugins/pluginBootstrap';
@@ -80,8 +78,6 @@ export const initPlayerApp = async (
     .then(() => initRemoteControl())
     .then(() => initDiscordHandler())
     .then(() => initMiniPlayerBridge())
-    .then(() => initOsdBridge())
-    .then(() => initGlobalShortcuts())
     .then(() => registerLyricsProvider())
     .then(() => initLyricsPrefetch())
     .then(() => initPlaybackEventBridge())
