@@ -1,6 +1,8 @@
 import { httpHost } from '../httpHost';
+import { parseLrc } from './lrclibProvider';
 import {
   BROWSER_USER_AGENT,
+  lrcToPlain,
   type LyricsCandidate,
   type LyricsSource,
 } from './lyricsTypes';
@@ -29,6 +31,16 @@ type NeteaseSearchResponse = {
 
 type NeteaseLyricResponse = {
   lrc?: { lyric?: string };
+  pureMusic?: boolean;
+};
+
+const lyricUrls = (ref: string): string[] => {
+  const id = encodeURIComponent(ref);
+  return [
+    `${NETEASE_URL}/song/lyric?id=${id}&lv=-1&tv=-1`,
+    // Some tracks only answer the "pc" flavour of the endpoint.
+    `${NETEASE_URL}/song/lyric?os=pc&id=${id}&lv=1&kv=1&tv=-1`,
+  ];
 };
 
 const getJson = async <T>(url: string): Promise<T | undefined> => {
@@ -51,6 +63,19 @@ export const cleanNeteaseLrc = (lrc: string): string =>
       return !CREDIT_LINE.test(text);
     })
     .join('\n');
+
+// NetEase sometimes returns lyrics without timestamps. Those must not be
+// passed on as "synced", or the result looks empty.
+export const lyricsFromNeteaseLrc = (
+  lrc: string,
+): { synced?: string; plain?: string } => {
+  const cleaned = cleanNeteaseLrc(lrc);
+  if (parseLrc(cleaned).length > 0) {
+    return { synced: cleaned };
+  }
+  const plain = lrcToPlain(cleaned);
+  return plain ? { plain } : {};
+};
 
 export const neteaseSource: LyricsSource = {
   id: 'netease',
@@ -84,10 +109,27 @@ export const neteaseSource: LyricsSource = {
     if (candidate.synced || candidate.plain || !candidate.ref) {
       return candidate;
     }
-    const data = await getJson<NeteaseLyricResponse>(
-      `${NETEASE_URL}/song/lyric?id=${encodeURIComponent(candidate.ref)}&lv=-1&tv=-1`,
-    );
-    const lrc = data?.lrc?.lyric;
-    return lrc ? { ...candidate, synced: cleanNeteaseLrc(lrc) } : candidate;
+    let pureMusic = false;
+    let lastError: unknown;
+    let answered = false;
+
+    for (const url of lyricUrls(candidate.ref)) {
+      try {
+        const data = await getJson<NeteaseLyricResponse>(url);
+        answered = true;
+        pureMusic = pureMusic || data?.pureMusic === true;
+        const found = lyricsFromNeteaseLrc(data?.lrc?.lyric ?? '');
+        if (found.synced || found.plain) {
+          return { ...candidate, ...found };
+        }
+      } catch (error) {
+        lastError = error;
+      }
+    }
+
+    if (!answered && lastError) {
+      throw lastError;
+    }
+    return pureMusic ? { ...candidate, instrumental: true } : candidate;
   },
 };

@@ -16,6 +16,7 @@ import {
 import {
   durationOf,
   isLoadable,
+  lrcToPlain,
   normalize,
   pickBest,
   rankCandidates,
@@ -121,11 +122,15 @@ export const buildSavedLyrics = (
     }
   }
 
-  if (candidate.plain) {
+  // Some sources (NetEase) hand over text without timestamps as "synced".
+  const plainText =
+    candidate.plain ||
+    (candidate.synced ? lrcToPlain(candidate.synced) : undefined);
+  if (plainText) {
     return {
       ...base,
       synced: false,
-      lines: candidate.plain
+      lines: plainText
         .split(/\r?\n/)
         .map((line) => ({ text: line.trimEnd() })),
     };
@@ -425,7 +430,7 @@ export const applyCandidate = async (
   );
   const saved = buildSavedLyrics(loaded, track, manual);
   if (!saved) {
-    throw new Error('This result has no lyrics');
+    throw new Error(`${source.name} has no lyrics for this result`);
   }
   misses.delete(getTrackKey(track));
   await useLyricsStore.getState().save(getTrackKey(track), saved);

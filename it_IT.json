@@ -469,7 +469,10 @@
       "recording": "Premere una combinazione di tasti...",
       "resetAll": "Ripristina tutto alle impostazioni predefinite",
       "reset": "Ripristina",
-      "conflict": "Questa scorciatoia è già utilizzata da “{{command}}”"
+      "conflict": "Questa scorciatoia è già utilizzata da “{{command}}”",
+      "global": "Globale",
+      "globalHint": "Funziona anche quando Nuclear non è in primo piano",
+      "globalFailed": "Registrazione non riuscita: il tasto è usato da un'altra app o le scorciatoie globali non sono supportate qui"
     },
     "appearance": {
       "title": "Aspetto",
@@ -527,6 +530,10 @@
       "streamVerificationService": {
         "title": "Online verification",
         "description": "Nuclear sends your verifications to the verification service and gets the streams that other users verified. This setting has no effect when stream verification is off."
+      },
+      "shortcutOverlay": {
+        "title": "Overlay scorciatoie",
+        "description": "Mostra un piccolo overlay traslucido (volume e timeline) quando una scorciatoia globale modifica la riproduzione"
       }
     },
     "history": {

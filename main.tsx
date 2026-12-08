@@ -12,9 +12,13 @@ const isTauri = !!(window as Window & { __TAURI_INTERNALS__?: unknown })
 if (isTauri) {
   const { getCurrentWebviewWindow } =
     await import('@tauri-apps/api/webviewWindow');
-  if (getCurrentWebviewWindow().label === 'miniplayer') {
+  const windowLabel = getCurrentWebviewWindow().label;
+  if (windowLabel === 'miniplayer') {
     const { initMiniPlayer } = await import('./miniPlayer/initMiniPlayer');
     initMiniPlayer(root);
+  } else if (windowLabel === 'osd') {
+    const { initOsd } = await import('./osd/initOsd');
+    initOsd(root);
   } else {
     const { initPlayerApp } = await import('./initPlayerApp');
     await initPlayerApp(root);

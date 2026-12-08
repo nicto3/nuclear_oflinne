@@ -469,7 +469,10 @@
       "recording": "Press a key combination...",
       "resetAll": "Reset all to defaults",
       "reset": "Reset",
-      "conflict": "This shortcut is already used by \"{{command}}\""
+      "conflict": "This shortcut is already used by \"{{command}}\"",
+      "global": "Global",
+      "globalHint": "Also works when Nuclear is not in focus",
+      "globalFailed": "Could not register: the key is taken by another app or global hotkeys are not supported here"
     },
     "appearance": {
       "title": "Appearance",
@@ -527,6 +530,10 @@
       "streamVerificationService": {
         "title": "Online verification",
         "description": "Nuclear sends your verifications to the verification service and gets the streams that other users verified. This setting has no effect when stream verification is off."
+      },
+      "shortcutOverlay": {
+        "title": "Hotkey overlay",
+        "description": "Show a small translucent overlay (volume and timeline) when a global hotkey changes playback"
       }
     },
     "history": {

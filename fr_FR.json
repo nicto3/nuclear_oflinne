@@ -469,7 +469,10 @@
       "recording": "Press a key combination...",
       "resetAll": "Reset all to defaults",
       "reset": "Reset",
-      "conflict": "This shortcut is already used by \"{{command}}\""
+      "conflict": "This shortcut is already used by \"{{command}}\"",
+      "global": "Global",
+      "globalHint": "Fonctionne aussi quand Nuclear n'est pas au premier plan",
+      "globalFailed": "Enregistrement impossible : la touche est utilisée par une autre application ou les raccourcis globaux ne sont pas pris en charge ici"
     },
     "appearance": {
       "title": "Appearance",
@@ -527,6 +530,10 @@
       "streamVerificationService": {
         "title": "Online verification",
         "description": "Nuclear sends your verifications to the verification service and gets the streams that other users verified. This setting has no effect when stream verification is off."
+      },
+      "shortcutOverlay": {
+        "title": "Surimpression des raccourcis",
+        "description": "Affiche une petite surimpression translucide (volume et chronologie) quand un raccourci global modifie la lecture"
       }
     },
     "history": {

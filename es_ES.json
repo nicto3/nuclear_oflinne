@@ -469,7 +469,10 @@
       "recording": "Presiona la combinación de teclas...",
       "resetAll": "Restauración inicial",
       "reset": "Reiniciar",
-      "conflict": "Este atajo ya está en uso por {{command}}"
+      "conflict": "Este atajo ya está en uso por {{command}}",
+      "global": "Global",
+      "globalHint": "Funciona también cuando Nuclear no está en primer plano",
+      "globalFailed": "No se pudo registrar: la tecla la usa otra aplicación o los atajos globales no son compatibles aquí"
     },
     "appearance": {
       "title": "Apariencia",
@@ -527,6 +530,10 @@
       "streamVerificationService": {
         "title": "Online verification",
         "description": "Nuclear sends your verifications to the verification service and gets the streams that other users verified. This setting has no effect when stream verification is off."
+      },
+      "shortcutOverlay": {
+        "title": "Superposición de atajos",
+        "description": "Muestra una pequeña superposición translúcida (volumen y línea de tiempo) cuando un atajo global cambia la reproducción"
       }
     },
     "history": {

@@ -2,6 +2,7 @@ pub mod bridge;
 pub mod commands;
 pub mod db;
 pub mod discord;
+pub mod global_shortcuts;
 pub mod history;
 pub mod http;
 pub mod http_api;
@@ -10,6 +11,7 @@ pub mod mcp;
 pub mod mpd;
 pub mod net;
 pub mod offline;
+pub mod osd;
 pub mod tray;
 pub mod pagination;
 pub mod profile;
@@ -48,6 +50,10 @@ fn specta_builder() -> tauri_specta::Builder<tauri::Wry> {
         offline::offline_delete,
         offline::offline_import_file,
         tray::show_main_window,
+        global_shortcuts::global_shortcuts_set,
+        osd::osd_prepare,
+        osd::osd_show,
+        osd::osd_hide,
         tray::hide_mini_player,
         http::http_fetch,
         ytdlp::ytdlp_search,
@@ -121,7 +127,7 @@ pub fn run() {
                     tauri_plugin_window_state::StateFlags::all()
                         .difference(tauri_plugin_window_state::StateFlags::VISIBLE),
                 )
-                .with_denylist(&["miniplayer"])
+                .with_denylist(&["miniplayer", "osd"])
                 .build(),
         )
         .plugin(setup::log_plugin());
@@ -130,6 +136,11 @@ pub fn run() {
         builder = builder
             .plugin(tauri_plugin_updater::Builder::new().build())
             .plugin(tauri_plugin_process::init());
+    }
+
+    #[cfg(desktop)]
+    {
+        builder = builder.plugin(tauri_plugin_global_shortcut::Builder::new().build());
     }
 
     builder
