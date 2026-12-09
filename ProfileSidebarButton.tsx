@@ -17,10 +17,10 @@ export const ProfileSidebarButton: FC<ProfileSidebarButtonProps> = ({
   const { t } = useTranslation('profile');
   const profile = useProfileStore((state) => state.profile);
   const openSettings = useSettingsModalStore((state) => state.open);
-  const displayName = profile.name.trim() || t('defaultName');
+  const name = profile.name.trim();
 
   return (
-    <Tooltip content={displayName} side="right" disabled={!isCompact}>
+    <Tooltip content={name} side="right" disabled={!isCompact || !name}>
       <div
         role="button"
         tabIndex={0}
@@ -38,14 +38,16 @@ export const ProfileSidebarButton: FC<ProfileSidebarButtonProps> = ({
         <div className="flex size-8 shrink-0 items-center justify-center">
           <ProfileAvatar profile={profile} size={28} interactive />
         </div>
-        <span
-          className={cn(
-            'ml-0.5 truncate text-sm font-semibold whitespace-nowrap transition-opacity duration-150',
-            isCompact ? 'opacity-0' : 'opacity-100',
-          )}
-        >
-          {displayName}
-        </span>
+        {name && (
+          <span
+            className={cn(
+              'ml-0.5 truncate text-sm font-semibold whitespace-nowrap transition-opacity duration-150',
+              isCompact ? 'opacity-0' : 'opacity-100',
+            )}
+          >
+            {name}
+          </span>
+        )}
       </div>
     </Tooltip>
   );

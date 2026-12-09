@@ -850,6 +850,21 @@
       "importFailed": "有効なプロフィールファイルではありません",
       "importNewer": "このプロフィールはより新しいバージョンのアプリで作成されました",
       "avatarFailed": "この画像は使用できません"
+    },
+    "integrations": {
+      "title": "連携",
+      "discord": {
+        "title": "Discordステータス",
+        "description": "聴いている曲をDiscordのプロフィールに表示します。"
+      },
+      "artwork": {
+        "title": "Discordでカバーを表示",
+        "description": "Discordのステータスにカバーアートを表示します。公開リンクのあるカバーのみ対応します。"
+      },
+      "media": {
+        "title": "Windowsに曲を表示",
+        "description": "現在の曲をWindowsやWallpaper Engineなどのアプリに共有します。"
+      }
     }
   }
 }

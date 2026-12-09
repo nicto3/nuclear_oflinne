@@ -850,6 +850,21 @@
       "importFailed": "To nie jest prawidłowy plik profilu",
       "importNewer": "Ten profil został utworzony w nowszej wersji aplikacji",
       "avatarFailed": "Nie można użyć tego obrazu"
+    },
+    "integrations": {
+      "title": "Integracje",
+      "discord": {
+        "title": "Status Discord",
+        "description": "Pokazuj w profilu Discord, czego słuchasz."
+      },
+      "artwork": {
+        "title": "Okładki w Discord",
+        "description": "Pokazuje okładkę w statusie Discord. Działa tylko dla okładek z publicznym linkiem."
+      },
+      "media": {
+        "title": "Pokaż utwór w Windows",
+        "description": "Udostępnia aktualny utwór Windows, Wallpaper Engine i podobnym aplikacjom."
+      }
     }
   }
 }

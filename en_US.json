@@ -871,6 +871,21 @@
       "importFailed": "This is not a valid profile file",
       "importNewer": "This profile was made by a newer version of the app",
       "avatarFailed": "Could not use this image"
+    },
+    "integrations": {
+      "title": "Integrations",
+      "discord": {
+        "title": "Discord status",
+        "description": "Show what you are listening to in your Discord profile."
+      },
+      "artwork": {
+        "title": "Covers in Discord",
+        "description": "Show the cover art in your Discord status. Only works for covers that have a public link."
+      },
+      "media": {
+        "title": "Show track in Windows",
+        "description": "Share the current track with Windows, Wallpaper Engine and similar apps."
+      }
     }
   }
 }

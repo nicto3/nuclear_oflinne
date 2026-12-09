@@ -850,6 +850,21 @@
       "importFailed": "No es un archivo de perfil válido",
       "importNewer": "Este perfil fue creado con una versión más reciente de la aplicación",
       "avatarFailed": "No se pudo usar esta imagen"
+    },
+    "integrations": {
+      "title": "Integraciones",
+      "discord": {
+        "title": "Estado en Discord",
+        "description": "Muestra en tu perfil de Discord lo que estás escuchando."
+      },
+      "artwork": {
+        "title": "Portadas en Discord",
+        "description": "Muestra la portada en tu estado de Discord. Solo funciona con portadas que tengan un enlace público."
+      },
+      "media": {
+        "title": "Mostrar pista en Windows",
+        "description": "Comparte la pista actual con Windows, Wallpaper Engine y apps similares."
+      }
     }
   }
 }

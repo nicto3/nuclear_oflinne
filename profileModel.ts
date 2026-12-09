@@ -30,6 +30,33 @@ export type Profile = {
   createdAtIso: string;
 };
 
+export type ProfileIntegrations = {
+  discordArtwork: boolean;
+  mediaSession: boolean;
+};
+
+export const DEFAULT_INTEGRATIONS: ProfileIntegrations = {
+  discordArtwork: true,
+  mediaSession: true,
+};
+
+export const normalizeIntegrations = (raw: unknown): ProfileIntegrations => {
+  if (typeof raw !== 'object' || raw === null) {
+    return { ...DEFAULT_INTEGRATIONS };
+  }
+  const source = raw as Record<string, unknown>;
+  return {
+    discordArtwork:
+      typeof source.discordArtwork === 'boolean'
+        ? source.discordArtwork
+        : DEFAULT_INTEGRATIONS.discordArtwork,
+    mediaSession:
+      typeof source.mediaSession === 'boolean'
+        ? source.mediaSession
+        : DEFAULT_INTEGRATIONS.mediaSession,
+  };
+};
+
 export type ProfileFile = {
   type: typeof PROFILE_FILE_TYPE;
   version: number;

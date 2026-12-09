@@ -850,6 +850,21 @@
       "importFailed": "Non è un file di profilo valido",
       "importNewer": "Questo profilo è stato creato con una versione più recente dell'app",
       "avatarFailed": "Impossibile usare questa immagine"
+    },
+    "integrations": {
+      "title": "Integrazioni",
+      "discord": {
+        "title": "Stato Discord",
+        "description": "Mostra nel tuo profilo Discord cosa stai ascoltando."
+      },
+      "artwork": {
+        "title": "Copertine su Discord",
+        "description": "Mostra la copertina nel tuo stato Discord. Funziona solo con copertine che hanno un link pubblico."
+      },
+      "media": {
+        "title": "Mostra il brano in Windows",
+        "description": "Condivide il brano attuale con Windows, Wallpaper Engine e app simili."
+      }
     }
   }
 }

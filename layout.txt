@@ -75,3 +75,5 @@ ProfileSidebarButton.tsx packages/player/src/components/ProfileSidebarButton.tsx
 Profile.tsx packages/player/src/views/Profile/Profile.tsx
 useSettingsNavigation.tsx packages/player/src/components/useSettingsNavigation.tsx
 PlayerWorkspaceSidebar.tsx packages/ui/src/components/PlayerWorkspace/PlayerWorkspaceSidebar.tsx
+discordHandler.ts packages/player/src/services/discordHandler.ts
+mediaSessionService.ts packages/player/src/services/mediaSessionService.ts

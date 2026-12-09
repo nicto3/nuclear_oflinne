@@ -3,8 +3,11 @@ import { create } from 'zustand';
 
 import {
   createDefaultProfile,
+  DEFAULT_INTEGRATIONS,
+  normalizeIntegrations,
   normalizeProfile,
   type Profile,
+  type ProfileIntegrations,
 } from '../services/profile/profileModel';
 
 // Оба файла лежат в app data рядом с offline.json, поэтому переживают
@@ -18,11 +21,14 @@ const BACKUP_INTERVAL_MS = 24 * 60 * 60 * 1000;
 type ProfileState = {
   loaded: boolean;
   profile: Profile;
+  // Настройки интеграций хранятся отдельно от профиля и в экспорт не попадают.
+  integrations: ProfileIntegrations;
 
   loadFromDisk: () => Promise<void>;
   updateProfile: (patch: Partial<Profile>) => Promise<void>;
   replaceProfile: (profile: Profile) => Promise<void>;
   resetProfile: () => Promise<void>;
+  updateIntegrations: (patch: Partial<ProfileIntegrations>) => Promise<void>;
 };
 
 const saveToDisk = async (): Promise<void> => {
@@ -46,15 +52,21 @@ const backupIfDue = async (profile: Profile): Promise<void> => {
 export const useProfileStore = create<ProfileState>((set, get) => ({
   loaded: false,
   profile: createDefaultProfile(),
+  integrations: { ...DEFAULT_INTEGRATIONS },
 
   loadFromDisk: async () => {
+    const savedIntegrations = await store.get<unknown>('integrations');
     const saved = await store.get<unknown>('profile');
     let profile = saved ? normalizeProfile(saved) : null;
     if (!profile) {
       const backup = await backupStore.get<unknown>('profile');
       profile = backup ? normalizeProfile(backup) : createDefaultProfile();
     }
-    set({ profile, loaded: true });
+    set({
+      profile,
+      integrations: normalizeIntegrations(savedIntegrations),
+      loaded: true,
+    });
     if (saved) {
       await backupIfDue(profile).catch(() => undefined);
     }
@@ -73,6 +85,14 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
   resetProfile: async () => {
     set({ profile: createDefaultProfile() });
     await saveToDisk();
+  },
+
+  updateIntegrations: async (patch) => {
+    set({
+      integrations: normalizeIntegrations({ ...get().integrations, ...patch }),
+    });
+    await store.set('integrations', get().integrations);
+    await store.save();
   },
 }));
 

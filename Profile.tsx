@@ -22,6 +22,7 @@ import {
   cn,
   Input,
   ScrollableArea,
+  Toggle,
   ViewShell,
 } from '@nuclearplayer/ui';
 
@@ -42,6 +43,9 @@ import {
   readAvatarFile,
 } from '../../services/profile/profileService';
 import { useProfileStore } from '../../stores/profileStore';
+import { setSetting, useSettingsStore } from '../../stores/settingsStore';
+
+const DISCORD_ENABLED_SETTING = 'core.integrations.discord.enabled';
 
 const Section: FC<{ title: string; children: ReactNode }> = ({
   title,
@@ -53,10 +57,43 @@ const Section: FC<{ title: string; children: ReactNode }> = ({
   </section>
 );
 
+const ToggleRow: FC<{
+  title: string;
+  description: string;
+  checked: boolean;
+  disabled?: boolean;
+  onChange: (checked: boolean) => void;
+  testId: string;
+}> = ({ title, description, checked, disabled, onChange, testId }) => (
+  <div
+    className={cn(
+      'surface-muted border-border flex items-center justify-between gap-4 rounded-md border-(length:--border-width) px-4 py-3',
+      disabled && 'opacity-50',
+    )}
+  >
+    <div className="flex min-w-0 flex-col">
+      <span className="text-sm font-bold">{title}</span>
+      <span className="text-xs opacity-70">{description}</span>
+    </div>
+    <Toggle
+      checked={checked}
+      disabled={disabled}
+      label={title}
+      onChange={onChange}
+      data-testid={testId}
+    />
+  </div>
+);
+
 export const Profile: FC = () => {
   const { t } = useTranslation('profile');
   const profile = useProfileStore((state) => state.profile);
-  const { updateProfile, replaceProfile, resetProfile } = useProfileStore();
+  const integrations = useProfileStore((state) => state.integrations);
+  const { updateProfile, replaceProfile, resetProfile, updateIntegrations } =
+    useProfileStore();
+  const discordEnabled = useSettingsStore(
+    (state) => state.getValue(DISCORD_ENABLED_SETTING) === true,
+  );
 
   const [name, setName] = useState(profile.name);
   const [status, setStatus] = useState(profile.status);
@@ -335,6 +372,37 @@ export const Profile: FC = () => {
                   </Button>
                 )}
               </div>
+            </Section>
+
+            <Section title={t('integrations.title')}>
+              <ToggleRow
+                title={t('integrations.discord.title')}
+                description={t('integrations.discord.description')}
+                checked={discordEnabled}
+                onChange={(value) =>
+                  void setSetting(DISCORD_ENABLED_SETTING, value)
+                }
+                testId="profile-discord-toggle"
+              />
+              <ToggleRow
+                title={t('integrations.artwork.title')}
+                description={t('integrations.artwork.description')}
+                checked={integrations.discordArtwork}
+                disabled={!discordEnabled}
+                onChange={(value) =>
+                  void updateIntegrations({ discordArtwork: value })
+                }
+                testId="profile-discord-artwork-toggle"
+              />
+              <ToggleRow
+                title={t('integrations.media.title')}
+                description={t('integrations.media.description')}
+                checked={integrations.mediaSession}
+                onChange={(value) =>
+                  void updateIntegrations({ mediaSession: value })
+                }
+                testId="profile-media-session-toggle"
+              />
             </Section>
 
             <Section title={t('data.title')}>

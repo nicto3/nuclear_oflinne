@@ -850,6 +850,21 @@
       "importFailed": "这不是有效的个人资料文件",
       "importNewer": "此个人资料由更新版本的应用创建",
       "avatarFailed": "无法使用这张图片"
+    },
+    "integrations": {
+      "title": "集成",
+      "discord": {
+        "title": "Discord 状态",
+        "description": "在你的 Discord 个人资料中显示正在听的内容。"
+      },
+      "artwork": {
+        "title": "在 Discord 中显示封面",
+        "description": "在 Discord 状态中显示封面。仅适用于有公开链接的封面。"
+      },
+      "media": {
+        "title": "在 Windows 中显示曲目",
+        "description": "将当前曲目共享给 Windows、Wallpaper Engine 等应用。"
+      }
     }
   }
 }

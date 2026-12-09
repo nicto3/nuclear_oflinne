@@ -850,6 +850,21 @@
       "importFailed": "Ce n'est pas un fichier de profil valide",
       "importNewer": "Ce profil provient d'une version plus récente de l'application",
       "avatarFailed": "Impossible d'utiliser cette image"
+    },
+    "integrations": {
+      "title": "Intégrations",
+      "discord": {
+        "title": "Statut Discord",
+        "description": "Affiche dans ton profil Discord ce que tu écoutes."
+      },
+      "artwork": {
+        "title": "Pochettes dans Discord",
+        "description": "Affiche la pochette dans ton statut Discord. Ne fonctionne qu'avec les pochettes ayant un lien public."
+      },
+      "media": {
+        "title": "Afficher le titre dans Windows",
+        "description": "Partage le titre en cours avec Windows, Wallpaper Engine et les apps similaires."
+      }
     }
   }
 }

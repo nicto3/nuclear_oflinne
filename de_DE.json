@@ -850,6 +850,21 @@
       "importFailed": "Das ist keine gültige Profildatei",
       "importNewer": "Dieses Profil stammt aus einer neueren App-Version",
       "avatarFailed": "Dieses Bild kann nicht verwendet werden"
+    },
+    "integrations": {
+      "title": "Integrationen",
+      "discord": {
+        "title": "Discord-Status",
+        "description": "Zeige in deinem Discord-Profil, was du gerade hörst."
+      },
+      "artwork": {
+        "title": "Cover in Discord",
+        "description": "Zeigt das Cover in deinem Discord-Status. Funktioniert nur bei Covern mit öffentlichem Link."
+      },
+      "media": {
+        "title": "Titel in Windows anzeigen",
+        "description": "Gibt den aktuellen Titel an Windows, Wallpaper Engine und ähnliche Apps weiter."
+      }
     }
   }
 }

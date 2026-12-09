@@ -850,6 +850,21 @@
       "importFailed": "Это не файл профиля",
       "importNewer": "Этот профиль создан в более новой версии приложения",
       "avatarFailed": "Не удалось использовать эту картинку"
+    },
+    "integrations": {
+      "title": "Интеграции",
+      "discord": {
+        "title": "Статус в Discord",
+        "description": "Показывать в профиле Discord, что ты слушаешь."
+      },
+      "artwork": {
+        "title": "Обложки в Discord",
+        "description": "Показывать обложку в статусе Discord. Работает только для обложек с публичной ссылкой."
+      },
+      "media": {
+        "title": "Трек в Windows",
+        "description": "Передавать текущий трек в Windows, Wallpaper Engine и похожие программы."
+      }
     }
   }
 }

@@ -20,6 +20,7 @@ import {
 } from './services/lyrics/lyricsService';
 import { loadMarketplaceThemes } from './services/marketplaceThemeDirService';
 import { initMcpHandler } from './services/mcp';
+import { initMediaSession } from './services/mediaSessionService';
 import { initMiniPlayerBridge } from './services/miniPlayer/miniPlayerBridge';
 import { initMpdHandler } from './services/mpd';
 import { initPlaybackEventBridge } from './services/playbackEventBridge';
@@ -79,6 +80,7 @@ export const initPlayerApp = async (
     .then(() => initDiscoveryService())
     .then(() => initRemoteControl())
     .then(() => initDiscordHandler())
+    .then(() => initMediaSession())
     .then(() => initMiniPlayerBridge())
     .then(() => registerLyricsProvider())
     .then(() => initLyricsPrefetch())
