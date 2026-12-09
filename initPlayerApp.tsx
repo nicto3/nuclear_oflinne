@@ -29,6 +29,7 @@ import { initializeFullscreenBackgroundStore } from './stores/fullscreenBackgrou
 import { initializeLyricsStore } from './stores/lyricsStore';
 import { initializeOfflineStore } from './stores/offlineStore';
 import { initializePlaylistStore } from './stores/playlistStore';
+import { initializeProfileStore } from './stores/profileStore';
 import { initializeQueueStore } from './stores/queueStore';
 import { initializeSettingsStore } from './stores/settingsStore';
 import { initializeShortcutsStore } from './stores/shortcutsStore';
@@ -45,7 +46,8 @@ const initializeStores = () =>
     .then(() => initializeOfflineStore())
     .then(() => initializeLyricsStore())
     .then(() => initializeFullscreenBackgroundStore())
-    .then(() => initializePlaylistStore());
+    .then(() => initializePlaylistStore())
+    .then(() => initializeProfileStore());
 
 const initRemoteControl = () =>
   initMcpHandler()

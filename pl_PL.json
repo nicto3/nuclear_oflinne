@@ -424,7 +424,8 @@
     "title": "Preferences",
     "navigation": {
       "general": "Settings",
-      "app": "App"
+      "app": "App",
+      "profile": "Profil"
     },
     "general": {
       "title": "General",
@@ -796,6 +797,59 @@
       "dim": "Darkening",
       "pickColor": "Pick a color",
       "reset": "Reset to automatic"
+    }
+  },
+  "profile": {
+    "title": "Profil",
+    "defaultName": "Słuchacz",
+    "openProfile": "Otwórz profil",
+    "hero": {
+      "local": "Lokalny profil na tym urządzeniu"
+    },
+    "about": {
+      "title": "O Tobie",
+      "name": "Nazwa",
+      "status": "Status",
+      "statusPlaceholder": "Czego słuchasz?"
+    },
+    "avatar": {
+      "title": "Awatar",
+      "choose": "Wybierz obraz",
+      "remove": "Usuń",
+      "shape": {
+        "circle": "Koło",
+        "squircle": "Zaokrąglony",
+        "square": "Kwadrat"
+      }
+    },
+    "appearance": {
+      "title": "Wygląd",
+      "accent": "Kolor akcentu",
+      "resetAccent": "Przywróć kolor ustawienia"
+    },
+    "presets": {
+      "neon": "Neon",
+      "ember": "Żar",
+      "lagoon": "Laguna",
+      "violet": "Fiolet",
+      "mono": "Mono",
+      "sunset": "Zachód słońca"
+    },
+    "data": {
+      "title": "Dane profilu",
+      "description": "Twój profil jest przechowywany na tym urządzeniu i przetrwa ponowną instalację. Muzyka nie jest dołączona, tylko sam profil.",
+      "export": "Eksportuj profil",
+      "import": "Importuj profil",
+      "reset": "Zresetuj profil",
+      "resetConfirm": "Kliknij ponownie, aby potwierdzić"
+    },
+    "toast": {
+      "exported": "Profil wyeksportowany",
+      "exportFailed": "Nie udało się wyeksportować profilu",
+      "imported": "Profil zaimportowany",
+      "importFailed": "To nie jest prawidłowy plik profilu",
+      "importNewer": "Ten profil został utworzony w nowszej wersji aplikacji",
+      "avatarFailed": "Nie można użyć tego obrazu"
     }
   }
 }

@@ -424,7 +424,8 @@
     "title": "環境設定",
     "navigation": {
       "general": "設定",
-      "app": "App"
+      "app": "App",
+      "profile": "プロフィール"
     },
     "general": {
       "title": "全般",
@@ -796,6 +797,59 @@
       "dim": "Darkening",
       "pickColor": "Pick a color",
       "reset": "Reset to automatic"
+    }
+  },
+  "profile": {
+    "title": "プロフィール",
+    "defaultName": "リスナー",
+    "openProfile": "プロフィールを開く",
+    "hero": {
+      "local": "このデバイスのローカルプロフィール"
+    },
+    "about": {
+      "title": "あなたについて",
+      "name": "名前",
+      "status": "ステータス",
+      "statusPlaceholder": "今何を聴いていますか？"
+    },
+    "avatar": {
+      "title": "アバター",
+      "choose": "画像を選択",
+      "remove": "削除",
+      "shape": {
+        "circle": "円",
+        "squircle": "角丸",
+        "square": "四角"
+      }
+    },
+    "appearance": {
+      "title": "外観",
+      "accent": "アクセントカラー",
+      "resetAccent": "プリセットに戻す"
+    },
+    "presets": {
+      "neon": "ネオン",
+      "ember": "エンバー",
+      "lagoon": "ラグーン",
+      "violet": "バイオレット",
+      "mono": "モノ",
+      "sunset": "サンセット"
+    },
+    "data": {
+      "title": "プロフィールデータ",
+      "description": "プロフィールはこのデバイスに保存され、再インストール後も残ります。音楽は含まれず、プロフィールのみです。",
+      "export": "プロフィールをエクスポート",
+      "import": "プロフィールをインポート",
+      "reset": "プロフィールをリセット",
+      "resetConfirm": "もう一度クリックして確定"
+    },
+    "toast": {
+      "exported": "プロフィールをエクスポートしました",
+      "exportFailed": "プロフィールをエクスポートできませんでした",
+      "imported": "プロフィールをインポートしました",
+      "importFailed": "有効なプロフィールファイルではありません",
+      "importNewer": "このプロフィールはより新しいバージョンのアプリで作成されました",
+      "avatarFailed": "この画像は使用できません"
     }
   }
 }

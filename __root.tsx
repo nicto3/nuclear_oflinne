@@ -16,12 +16,14 @@ import { useEffect } from 'react';
 
 import { useTranslation } from '@nuclearplayer/i18n';
 import {
+  Button,
   PlayerShell,
   PlayerWorkspace,
   RouteTransition,
   SidebarNavigation,
   SidebarNavigationItem,
   Toaster,
+  Tooltip,
 } from '@nuclearplayer/ui';
 
 import { ConnectedPlayerBar } from '../components/ConnectedPlayerBar';
@@ -36,6 +38,7 @@ import { ConnectedTopBar } from '../components/ConnectedTopBar';
 import { DevTools } from '../components/DevTools';
 import { FlatpakWarningBanner } from '../components/FlatpakWarningBanner';
 import { FullscreenPlayer } from '../components/FullscreenPlayer';
+import { ProfileSidebarButton } from '../components/ProfileSidebarButton';
 import { SoundProvider } from '../components/SoundProvider';
 import { StreamResolver } from '../components/StreamResolver';
 import { GlobalShortcuts } from '../shortcuts';
@@ -77,6 +80,19 @@ const RootComponent = () => {
             isCollapsed={leftSidebar.isCollapsed}
             onWidthChange={setLeftSidebarWidth}
             onToggle={toggleLeftSidebar}
+            headerStart={
+              <Tooltip content={tPrefs('title')} side="bottom">
+                <Button
+                  variant="tertiary"
+                  size="icon"
+                  aria-label={tPrefs('title')}
+                  data-testid="sidebar-settings-button"
+                  onClick={() => openSettings()}
+                >
+                  <SettingsIcon />
+                </Button>
+              </Tooltip>
+            }
           >
             <SidebarNavigation isCompact={leftSidebar.isCollapsed}>
               <div className="flex flex-1 flex-col gap-2 overflow-y-auto">
@@ -126,11 +142,7 @@ const RootComponent = () => {
                   label={t('offline')}
                 />
               </div>
-              <SidebarNavigationItem
-                icon={<SettingsIcon />}
-                label={tPrefs('title')}
-                onClick={() => openSettings()}
-              />
+              <ProfileSidebarButton isCompact={leftSidebar.isCollapsed} />
             </SidebarNavigation>
           </PlayerWorkspace.LeftSidebar>
 

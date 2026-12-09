@@ -424,7 +424,8 @@
     "title": "Einstellungen",
     "navigation": {
       "general": "Settings",
-      "app": "App"
+      "app": "App",
+      "profile": "Profil"
     },
     "general": {
       "title": "Allgemein",
@@ -796,6 +797,59 @@
       "dim": "Darkening",
       "pickColor": "Pick a color",
       "reset": "Reset to automatic"
+    }
+  },
+  "profile": {
+    "title": "Profil",
+    "defaultName": "Hörer",
+    "openProfile": "Profil öffnen",
+    "hero": {
+      "local": "Lokales Profil auf diesem Gerät"
+    },
+    "about": {
+      "title": "Über dich",
+      "name": "Name",
+      "status": "Status",
+      "statusPlaceholder": "Was hörst du gerade?"
+    },
+    "avatar": {
+      "title": "Avatar",
+      "choose": "Bild wählen",
+      "remove": "Entfernen",
+      "shape": {
+        "circle": "Kreis",
+        "squircle": "Abgerundet",
+        "square": "Quadrat"
+      }
+    },
+    "appearance": {
+      "title": "Aussehen",
+      "accent": "Akzentfarbe",
+      "resetAccent": "Auf Voreinstellung zurücksetzen"
+    },
+    "presets": {
+      "neon": "Neon",
+      "ember": "Glut",
+      "lagoon": "Lagune",
+      "violet": "Violett",
+      "mono": "Mono",
+      "sunset": "Sonnenuntergang"
+    },
+    "data": {
+      "title": "Profildaten",
+      "description": "Dein Profil wird auf diesem Gerät gespeichert und übersteht Neuinstallationen. Musik ist nicht enthalten, nur das Profil selbst.",
+      "export": "Profil exportieren",
+      "import": "Profil importieren",
+      "reset": "Profil zurücksetzen",
+      "resetConfirm": "Zum Bestätigen erneut klicken"
+    },
+    "toast": {
+      "exported": "Profil exportiert",
+      "exportFailed": "Profil konnte nicht exportiert werden",
+      "imported": "Profil importiert",
+      "importFailed": "Das ist keine gültige Profildatei",
+      "importNewer": "Dieses Profil stammt aus einer neueren App-Version",
+      "avatarFailed": "Dieses Bild kann nicht verwendet werden"
     }
   }
 }

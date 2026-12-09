@@ -424,7 +424,8 @@
     "title": "Preferences",
     "navigation": {
       "general": "Settings",
-      "app": "App"
+      "app": "App",
+      "profile": "个人资料"
     },
     "general": {
       "title": "General",
@@ -796,6 +797,59 @@
       "dim": "Darkening",
       "pickColor": "Pick a color",
       "reset": "Reset to automatic"
+    }
+  },
+  "profile": {
+    "title": "个人资料",
+    "defaultName": "听众",
+    "openProfile": "打开个人资料",
+    "hero": {
+      "local": "此设备上的本地个人资料"
+    },
+    "about": {
+      "title": "关于你",
+      "name": "名称",
+      "status": "状态",
+      "statusPlaceholder": "你在听什么？"
+    },
+    "avatar": {
+      "title": "头像",
+      "choose": "选择图片",
+      "remove": "移除",
+      "shape": {
+        "circle": "圆形",
+        "squircle": "圆角",
+        "square": "方形"
+      }
+    },
+    "appearance": {
+      "title": "外观",
+      "accent": "强调色",
+      "resetAccent": "恢复预设颜色"
+    },
+    "presets": {
+      "neon": "霓虹",
+      "ember": "余烬",
+      "lagoon": "潟湖",
+      "violet": "紫罗兰",
+      "mono": "单色",
+      "sunset": "日落"
+    },
+    "data": {
+      "title": "资料数据",
+      "description": "个人资料保存在此设备上，重新安装后依然保留。不包含音乐，仅包含个人资料本身。",
+      "export": "导出个人资料",
+      "import": "导入个人资料",
+      "reset": "重置个人资料",
+      "resetConfirm": "再次点击以确认"
+    },
+    "toast": {
+      "exported": "个人资料已导出",
+      "exportFailed": "无法导出个人资料",
+      "imported": "个人资料已导入",
+      "importFailed": "这不是有效的个人资料文件",
+      "importNewer": "此个人资料由更新版本的应用创建",
+      "avatarFailed": "无法使用这张图片"
     }
   }
 }

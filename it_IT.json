@@ -424,7 +424,8 @@
     "title": "Preferenze",
     "navigation": {
       "general": "Settings",
-      "app": "App"
+      "app": "App",
+      "profile": "Profilo"
     },
     "general": {
       "title": "Generali",
@@ -796,6 +797,59 @@
       "dim": "Darkening",
       "pickColor": "Pick a color",
       "reset": "Reset to automatic"
+    }
+  },
+  "profile": {
+    "title": "Profilo",
+    "defaultName": "Ascoltatore",
+    "openProfile": "Apri profilo",
+    "hero": {
+      "local": "Profilo locale su questo dispositivo"
+    },
+    "about": {
+      "title": "Su di te",
+      "name": "Nome",
+      "status": "Stato",
+      "statusPlaceholder": "Cosa stai ascoltando?"
+    },
+    "avatar": {
+      "title": "Avatar",
+      "choose": "Scegli immagine",
+      "remove": "Rimuovi",
+      "shape": {
+        "circle": "Cerchio",
+        "squircle": "Arrotondato",
+        "square": "Quadrato"
+      }
+    },
+    "appearance": {
+      "title": "Aspetto",
+      "accent": "Colore d'accento",
+      "resetAccent": "Ripristina il preset"
+    },
+    "presets": {
+      "neon": "Neon",
+      "ember": "Brace",
+      "lagoon": "Laguna",
+      "violet": "Viola",
+      "mono": "Mono",
+      "sunset": "Tramonto"
+    },
+    "data": {
+      "title": "Dati del profilo",
+      "description": "Il tuo profilo è salvato su questo dispositivo e sopravvive alle reinstallazioni. La musica non è inclusa, solo il profilo.",
+      "export": "Esporta profilo",
+      "import": "Importa profilo",
+      "reset": "Reimposta profilo",
+      "resetConfirm": "Clicca di nuovo per confermare"
+    },
+    "toast": {
+      "exported": "Profilo esportato",
+      "exportFailed": "Impossibile esportare il profilo",
+      "imported": "Profilo importato",
+      "importFailed": "Non è un file di profilo valido",
+      "importNewer": "Questo profilo è stato creato con una versione più recente dell'app",
+      "avatarFailed": "Impossibile usare questa immagine"
     }
   }
 }

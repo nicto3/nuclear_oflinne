@@ -424,7 +424,8 @@
     "title": "Preferences",
     "navigation": {
       "general": "Settings",
-      "app": "App"
+      "app": "App",
+      "profile": "Profile"
     },
     "general": {
       "title": "General",
@@ -817,6 +818,59 @@
       "dim": "Darkening",
       "pickColor": "Pick a color",
       "reset": "Reset to automatic"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "defaultName": "Listener",
+    "openProfile": "Open profile",
+    "hero": {
+      "local": "Local profile on this device"
+    },
+    "about": {
+      "title": "About you",
+      "name": "Name",
+      "status": "Status",
+      "statusPlaceholder": "What are you listening to?"
+    },
+    "avatar": {
+      "title": "Avatar",
+      "choose": "Choose image",
+      "remove": "Remove",
+      "shape": {
+        "circle": "Circle",
+        "squircle": "Rounded",
+        "square": "Square"
+      }
+    },
+    "appearance": {
+      "title": "Look",
+      "accent": "Accent color",
+      "resetAccent": "Reset to preset"
+    },
+    "presets": {
+      "neon": "Neon",
+      "ember": "Ember",
+      "lagoon": "Lagoon",
+      "violet": "Violet",
+      "mono": "Mono",
+      "sunset": "Sunset"
+    },
+    "data": {
+      "title": "Profile data",
+      "description": "Your profile is stored on this device and survives reinstalls. Music is not included, only the profile itself.",
+      "export": "Export profile",
+      "import": "Import profile",
+      "reset": "Reset profile",
+      "resetConfirm": "Click again to confirm"
+    },
+    "toast": {
+      "exported": "Profile exported",
+      "exportFailed": "Could not export the profile",
+      "imported": "Profile imported",
+      "importFailed": "This is not a valid profile file",
+      "importNewer": "This profile was made by a newer version of the app",
+      "avatarFailed": "Could not use this image"
     }
   }
 }

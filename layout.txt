@@ -67,3 +67,11 @@ miniBackground.ts packages/player/src/services/miniPlayer/miniBackground.ts
 useAudioLoader.ts packages/hifi/src/hooks/useAudioLoader.ts
 useHlsSource.ts packages/hifi/src/hooks/useHlsSource.ts
 useAudioLoader.test.tsx packages/hifi/src/test/useAudioLoader.test.tsx
+profileModel.ts packages/player/src/services/profile/profileModel.ts
+profileService.ts packages/player/src/services/profile/profileService.ts
+profileStore.ts packages/player/src/stores/profileStore.ts
+ProfileAvatar.tsx packages/player/src/components/ProfileAvatar.tsx
+ProfileSidebarButton.tsx packages/player/src/components/ProfileSidebarButton.tsx
+Profile.tsx packages/player/src/views/Profile/Profile.tsx
+useSettingsNavigation.tsx packages/player/src/components/useSettingsNavigation.tsx
+PlayerWorkspaceSidebar.tsx packages/ui/src/components/PlayerWorkspace/PlayerWorkspaceSidebar.tsx
